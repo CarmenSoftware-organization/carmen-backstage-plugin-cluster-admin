@@ -1,26 +1,26 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { Mail, MoreHorizontal, RotateCw, Trash2 } from 'lucide-react';
-import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
-import { DataTable } from '../../components/ui/data-table';
+import { Badge } from '../../../../components/ui/badge';
+import { Button } from '../../../../components/ui/button';
+import { DataTable } from '../../../../components/ui/data-table';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '../../components/ui/dropdown-menu';
-import { ConfirmDialog } from '../../components/ui/confirm-dialog';
-import { ListEmptyState } from '../../components/ListEmptyState';
-import { TableSkeleton } from '../../components/TableSkeleton';
-import clusterAdminService from '../../services/clusterAdminService';
-import { parseApiError } from '../../utils/errorParser';
-import { AuditMeta } from '../../components/AuditMeta';
-import { normalizeAudit } from '../../utils/audit';
-import { useI18n } from '../../hooks/useI18n';
-import { roleLabel } from '../../utils/roleLabels';
-import type { ClusterInvitation } from '../../types';
-import type { TKey } from '../../i18n/types';
+} from '../../../../components/ui/dropdown-menu';
+import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
+import { ListEmptyState } from '../../../../components/ListEmptyState';
+import { TableSkeleton } from '../../../../components/TableSkeleton';
+import clusterAdminService from '../../../../services/clusterAdminService';
+import { parseApiError } from '../../../../utils/errorParser';
+import { AuditMeta } from '../../../../components/AuditMeta';
+import { normalizeAudit } from '../../../../utils/audit';
+import { useI18n } from '../../../../hooks/useI18n';
+import { roleLabel } from '../../../../utils/roleLabels';
+import type { ClusterInvitation } from '../../../../types';
+import type { TKey } from '../../../../i18n/types';
 import type { ColumnDef } from '@tanstack/react-table';
 
 // Fallback only — applied to a status value this table cannot map to a known label (see

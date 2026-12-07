@@ -1,27 +1,27 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import ClusterAdminLayout from '../../components/ClusterAdminLayout';
-import { PageHeader } from '../../components/PageHeader';
-import { Card } from '../../components/ui/card';
-import { Skeleton } from '../../components/ui/skeleton';
-import clusterService from '../../services/clusterService';
-import { fetchAllBusinessUnits } from '../../utils/fetchAllBusinessUnits';
-import clusterLicenseService from '../../services/clusterLicenseService';
-import { devLog, isNotFoundError } from '../../utils/errorParser';
-import { activeLicense } from '../../utils/clusterLicense';
-import { toSeatPool } from '../../utils/seatPool';
+import ClusterAdminLayout from '../../../../components/ClusterAdminLayout';
+import { PageHeader } from '../../../../components/PageHeader';
+import { Card } from '../../../../components/ui/card';
+import { Skeleton } from '../../../../components/ui/skeleton';
+import clusterService from '../../../../services/clusterService';
+import { fetchAllBusinessUnits } from '../../../../utils/fetchAllBusinessUnits';
+import clusterLicenseService from '../../../../services/clusterLicenseService';
+import { devLog, isNotFoundError } from '../../../../utils/errorParser';
+import { activeLicense } from '../../../../utils/clusterLicense';
+import { toSeatPool } from '../../../../utils/seatPool';
 import { CapacityStrip } from './CapacityStrip';
 import { SeatsByBuTable } from './licenses/SeatsByBuTable';
 import { QuotaLedgerCard } from './licenses/QuotaLedgerCard';
 import { BuRankingCard } from './licenses/BuRankingCard';
 import { SubscriptionsCard } from './licenses/SubscriptionsCard';
 import { InterfaceLicensesCard } from './licenses/InterfaceLicensesCard';
-import { useLicenseLedger } from '../licenses/useLicenseLedger';
-import { useClusterSubscriptions } from '../licenses/useClusterSubscriptions';
-import { useClusterInterfaceLicenses } from '../licenses/useClusterInterfaceLicenses';
-import { useClusterSeatLicenses } from '../licenses/useClusterSeatLicenses';
-import { useI18n } from '../../hooks/useI18n';
-import type { BusinessUnit, Cluster, ClusterLicense } from '../../types';
+import { useLicenseLedger } from '../../../../shared/tenancy/licenses/useLicenseLedger';
+import { useClusterSubscriptions } from '../../../../shared/tenancy/licenses/useClusterSubscriptions';
+import { useClusterInterfaceLicenses } from '../../hooks/useClusterInterfaceLicenses';
+import { useClusterSeatLicenses } from '../../../../shared/tenancy/licenses/useClusterSeatLicenses';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { BusinessUnit, Cluster, ClusterLicense } from '../../../../types';
 
 /**
  * `/cluster-admin/:clusterId/licenses` — สิทธิ์ที่คลัสเตอร์นี้ซื้อไว้ อ่านอย่างเดียว

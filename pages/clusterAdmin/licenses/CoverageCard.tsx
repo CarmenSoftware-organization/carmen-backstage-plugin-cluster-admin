@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight, RefreshCw, type LucideIcon } from 'lucide-react';
-import { Badge } from '../../../components/ui/badge';
-import { Button } from '../../../components/ui/button';
-import { Card } from '../../../components/ui/card';
-import { Skeleton } from '../../../components/ui/skeleton';
-import { LicenseTimeline, useCoverageWindow } from '../../businessUnitEdit/LicenseTimeline';
-import { fmtCoverageRange, daysLeft, isPerpetual } from '../../licenses/licenseDates';
-import { useI18n } from '../../../hooks/useI18n';
+import { Badge } from '../../../../../components/ui/badge';
+import { Button } from '../../../../../components/ui/button';
+import { Card } from '../../../../../components/ui/card';
+import { Skeleton } from '../../../../../components/ui/skeleton';
+import { LicenseTimeline, useCoverageWindow } from '../../../../../shared/tenancy/businessUnitEdit/LicenseTimeline';
+import { fmtCoverageRange, daysLeft, isPerpetual } from '../../../../../shared/tenancy/licenses/licenseDates';
+import { useI18n } from '../../../../../hooks/useI18n';
 
 export interface CoverageRowItem {
   id: string;

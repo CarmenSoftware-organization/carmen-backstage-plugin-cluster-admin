@@ -1,10 +1,10 @@
-import { Card, CardHeader, CardContent } from '../../../components/ui/card';
-import { Badge } from '../../../components/ui/badge';
-import { sumActiveLicenses, licenseStatus, isExpiringSoon, isMigratedPlaceholder } from '../../../utils/buLicense';
-import { daysLeft, fmtCoverageRange } from '../../licenses/licenseDates';
-import { useI18n } from '../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../context/ExpiryThresholdContext';
-import type { BusinessUnitLicense, BuLicenseStatus } from '../../../types';
+import { Card, CardHeader, CardContent } from '../../../../../components/ui/card';
+import { Badge } from '../../../../../components/ui/badge';
+import { sumActiveLicenses, licenseStatus, isExpiringSoon, isMigratedPlaceholder } from '../../../../../utils/buLicense';
+import { daysLeft, fmtCoverageRange } from '../../../../../shared/tenancy/licenses/licenseDates';
+import { useI18n } from '../../../../../hooks/useI18n';
+import { useExpiryThresholds } from '../../../../../context/ExpiryThresholdContext';
+import type { BusinessUnitLicense, BuLicenseStatus } from '../../../../../types';
 
 interface BuSeatLicensesCardProps {
   licenses: BusinessUnitLicense[];

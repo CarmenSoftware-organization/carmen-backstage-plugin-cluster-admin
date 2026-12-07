@@ -1,10 +1,10 @@
-import { BackLink } from '../../../components/BackLink';
-import { Card } from '../../../components/ui/card';
-import { StatusToggle } from '../../../components/StatusToggle';
-import { HeroName } from '../../businessUnitEdit/HeroName';
+import { BackLink } from '../../../../../components/BackLink';
+import { Card } from '../../../../../components/ui/card';
+import { StatusToggle } from '../../../../../components/StatusToggle';
+import { HeroName } from '../../../../../shared/tenancy/businessUnitEdit/HeroName';
 import { SeatMeter } from './SeatMeter';
-import type { BusinessUnitFormData } from '../../businessUnitEdit/types';
-import { useI18n } from '../../../hooks/useI18n';
+import type { BusinessUnitFormData } from '../../../../../shared/tenancy/businessUnitEdit/types';
+import { useI18n } from '../../../../../hooks/useI18n';
 
 export interface BuPropertyPlateProps {
   formData: BusinessUnitFormData;

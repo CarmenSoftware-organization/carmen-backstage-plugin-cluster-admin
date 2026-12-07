@@ -1,12 +1,12 @@
-import { Card, CardHeader, CardContent } from '../../../components/ui/card';
-import { Badge } from '../../../components/ui/badge';
-import { useI18n } from '../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../context/ExpiryThresholdContext';
-import { daysLeft, fmtDate, isPerpetual } from '../../licenses/licenseDates';
-import type { Subscription } from '../../../types';
-import type { BusinessUnitSubscriptions } from '../../businessUnitEdit/useBusinessUnitSubscriptions';
-import { LicenseTimeline, useCoverageWindow } from '../../businessUnitEdit/LicenseTimeline';
-import { SubscriptionRows } from '../../businessUnitEdit/SubscriptionRows';
+import { Card, CardHeader, CardContent } from '../../../../../components/ui/card';
+import { Badge } from '../../../../../components/ui/badge';
+import { useI18n } from '../../../../../hooks/useI18n';
+import { useExpiryThresholds } from '../../../../../context/ExpiryThresholdContext';
+import { daysLeft, fmtDate, isPerpetual } from '../../../../../shared/tenancy/licenses/licenseDates';
+import type { Subscription } from '../../../../../types';
+import type { BusinessUnitSubscriptions } from '../../../../../shared/tenancy/businessUnitEdit/useBusinessUnitSubscriptions';
+import { LicenseTimeline, useCoverageWindow } from '../../../../../shared/tenancy/businessUnitEdit/LicenseTimeline';
+import { SubscriptionRows } from '../../../../../shared/tenancy/businessUnitEdit/SubscriptionRows';
 import { LicenseTile, LicenseTileGrid } from './LicenseTile';
 
 interface BuSubscriptionsCardProps {

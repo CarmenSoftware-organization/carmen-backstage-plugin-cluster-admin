@@ -1,10 +1,10 @@
 import { FileText } from 'lucide-react';
-import { Badge } from '../../../components/ui/badge';
+import { Badge } from '../../../../../components/ui/badge';
 import { CoverageCard, type CoverageRowItem } from './CoverageCard';
-import { fmtCoverageRange } from '../../licenses/licenseDates';
-import { useI18n } from '../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../context/ExpiryThresholdContext';
-import type { BusinessUnit, Subscription } from '../../../types';
+import { fmtCoverageRange } from '../../../../../shared/tenancy/licenses/licenseDates';
+import { useI18n } from '../../../../../hooks/useI18n';
+import { useExpiryThresholds } from '../../../../../context/ExpiryThresholdContext';
+import type { BusinessUnit, Subscription } from '../../../../../types';
 
 export interface SubscriptionsCardProps {
   items: Subscription[];

@@ -2,20 +2,20 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Save, X, Loader2 } from 'lucide-react';
-import ClusterAdminLayout from '../../components/ClusterAdminLayout';
+import ClusterAdminLayout from '../../../../components/ClusterAdminLayout';
 import ClusterAccessLost from './ClusterAccessLost';
-import { Button } from '../../components/ui/button';
-import { Card } from '../../components/ui/card';
-import { Skeleton } from '../../components/ui/skeleton';
-import { DevDebugSheet } from '../../components/ui/dev-debug-sheet';
-import businessUnitService from '../../services/businessUnitService';
-import { validateField } from '../../utils/validation';
-import { devLog, getErrorDetail, parseApiError } from '../../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../utils/docVersion';
-import { useUnsavedChanges } from '../../hooks/useUnsavedChanges';
-import { useGlobalShortcuts } from '../../components/KeyboardShortcuts';
-import { useI18n } from '../../hooks/useI18n';
-import { initialFormData, aliasBound, type BusinessUnitFormData, type DefaultCurrency } from '../businessUnitEdit/types';
+import { Button } from '../../../../components/ui/button';
+import { Card } from '../../../../components/ui/card';
+import { Skeleton } from '../../../../components/ui/skeleton';
+import { DevDebugSheet } from '../../../../components/ui/dev-debug-sheet';
+import businessUnitService from '../../../../services/businessUnitService';
+import { validateField } from '../../../../utils/validation';
+import { devLog, getErrorDetail, parseApiError } from '../../../../utils/errorParser';
+import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../../utils/docVersion';
+import { useUnsavedChanges } from '../../../../hooks/useUnsavedChanges';
+import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
+import { useI18n } from '../../../../hooks/useI18n';
+import { initialFormData, aliasBound, type BusinessUnitFormData, type DefaultCurrency } from '../../../../shared/tenancy/businessUnitEdit/types';
 import { ConfigurationReadout } from './businessUnitForm/ConfigurationReadout';
 import { ClusterBuDocument, type TabSummary } from './businessUnitForm/ClusterBuDocument';
 import { BuPropertyPlate } from './businessUnitForm/BuPropertyPlate';
@@ -25,18 +25,18 @@ import {
   type ClusterBuTab,
   type ClusterBuTabId,
 } from './businessUnitForm/ClusterBuTabs';
-import { useBusinessUnitUsers } from '../businessUnitEdit/useBusinessUnitUsers';
-import businessUnitLicenseService from '../../services/businessUnitLicenseService';
-import { useLicenseLedger } from '../licenses/useLicenseLedger';
-import BusinessUnitUsersCard from '../businessUnitEdit/BusinessUnitUsersCard';
+import { useBusinessUnitUsers } from '../../../../shared/tenancy/businessUnitEdit/useBusinessUnitUsers';
+import businessUnitLicenseService from '../../../../services/businessUnitLicenseService';
+import { useLicenseLedger } from '../../../../shared/tenancy/licenses/useLicenseLedger';
+import BusinessUnitUsersCard from '../../../../shared/tenancy/businessUnitEdit/BusinessUnitUsersCard';
 import { LicenseTypeTabs } from './businessUnitForm/LicenseTypeTabs';
 import { BuSeatLicensesCard } from './businessUnitForm/BuSeatLicensesCard';
 import { BuSubscriptionsCard } from './businessUnitForm/BuSubscriptionsCard';
 import { BuInterfaceLicensesCard } from './businessUnitForm/BuInterfaceLicensesCard';
-import businessUnitInterfaceLicenseService from '../../services/businessUnitInterfaceLicenseService';
-import { useBusinessUnitSubscriptions } from '../businessUnitEdit/useBusinessUnitSubscriptions';
-import type { BusinessUnitLicense, InterfaceLicense } from '../../types';
-import type { TKey } from '../../i18n/types';
+import businessUnitInterfaceLicenseService from '../../../../services/businessUnitInterfaceLicenseService';
+import { useBusinessUnitSubscriptions } from '../../../../shared/tenancy/businessUnitEdit/useBusinessUnitSubscriptions';
+import type { BusinessUnitLicense, InterfaceLicense } from '../../../../types';
+import type { TKey } from '../../../../i18n/types';
 
 /**
  * ฟิลด์ที่ API ไม่ยอมให้ล้างค่า — ตรวจกับ BusinessUnitUpdateDto บน swagger 2026-08-19:

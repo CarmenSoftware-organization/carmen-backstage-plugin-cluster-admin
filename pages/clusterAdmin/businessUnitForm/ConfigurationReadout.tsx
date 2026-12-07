@@ -1,9 +1,9 @@
-import { Card } from '../../../components/ui/card';
-import { Group } from '../../businessUnitEdit/shared';
-import { previewNumberFormat } from '../../businessUnitEdit/sections/numberFormatPreview';
-import type { BusinessUnitFormData, DefaultCurrency } from '../../businessUnitEdit/types';
-import { cn } from '../../../lib/utils';
-import { useI18n } from '../../../hooks/useI18n';
+import { Card } from '../../../../../components/ui/card';
+import { Group } from '../../../../../shared/tenancy/businessUnitEdit/shared';
+import { previewNumberFormat } from '../../../../../shared/tenancy/businessUnitEdit/sections/numberFormatPreview';
+import type { BusinessUnitFormData, DefaultCurrency } from '../../../../../shared/tenancy/businessUnitEdit/types';
+import { cn } from '../../../../../lib/utils';
+import { useI18n } from '../../../../../hooks/useI18n';
 
 interface ConfigurationReadoutProps {
   formData: BusinessUnitFormData;

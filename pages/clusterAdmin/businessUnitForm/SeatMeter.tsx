@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { seatUtilization } from '../../../utils/capacity';
-import { cn } from '../../../lib/utils';
-import { AllocationTicks } from '../AllocationTicks';
-import { GAUGE_TEXT } from '../../clusterManagement/CapacityGauge';
-import { useI18n } from '../../../hooks/useI18n';
+import { seatUtilization } from '../../../../../utils/capacity';
+import { cn } from '../../../../../lib/utils';
+import { AllocationTicks } from '../../../../../shared/tenancy/clusterAdmin/AllocationTicks';
+import { GAUGE_TEXT } from '../../../../../shared/tenancy/clusterManagement/CapacityGauge';
+import { useI18n } from '../../../../../hooks/useI18n';
 
 interface SeatMeterProps {
   used: number;

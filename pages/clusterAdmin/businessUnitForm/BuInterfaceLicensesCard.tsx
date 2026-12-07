@@ -1,10 +1,10 @@
-import { Card, CardHeader, CardContent } from '../../../components/ui/card';
-import { Badge } from '../../../components/ui/badge';
-import { useI18n } from '../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../context/ExpiryThresholdContext';
-import { daysLeft, fmtDate, isPerpetual } from '../../licenses/licenseDates';
-import type { InterfaceLicense } from '../../../types';
-import { LicenseTimeline, useCoverageWindow } from '../../businessUnitEdit/LicenseTimeline';
+import { Card, CardHeader, CardContent } from '../../../../../components/ui/card';
+import { Badge } from '../../../../../components/ui/badge';
+import { useI18n } from '../../../../../hooks/useI18n';
+import { useExpiryThresholds } from '../../../../../context/ExpiryThresholdContext';
+import { daysLeft, fmtDate, isPerpetual } from '../../../../../shared/tenancy/licenses/licenseDates';
+import type { InterfaceLicense } from '../../../../../types';
+import { LicenseTimeline, useCoverageWindow } from '../../../../../shared/tenancy/businessUnitEdit/LicenseTimeline';
 import { LicenseTile, LicenseTileGrid } from './LicenseTile';
 
 interface BuInterfaceLicensesCardProps {

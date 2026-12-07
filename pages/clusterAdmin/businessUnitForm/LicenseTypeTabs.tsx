@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { Button } from '../../../components/ui/button';
-import { TabStrip, type TabStripItem } from '../../../components/TabStrip';
-import { useI18n } from '../../../hooks/useI18n';
+import { Button } from '../../../../../components/ui/button';
+import { TabStrip, type TabStripItem } from '../../../../../components/TabStrip';
+import { useI18n } from '../../../../../hooks/useI18n';
 
 export type LicenseTypeId = 'seats' | 'modules' | 'interface';
 

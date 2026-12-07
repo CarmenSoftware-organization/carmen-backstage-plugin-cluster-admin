@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { Card } from '../../../components/ui/card';
-import { cn } from '../../../lib/utils';
+import { Card } from '../../../../../components/ui/card';
+import { cn } from '../../../../../lib/utils';
 
 interface CollapsibleGroupCardProps {
   label: string;

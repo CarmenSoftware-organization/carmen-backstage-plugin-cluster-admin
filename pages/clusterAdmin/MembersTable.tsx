@@ -1,28 +1,28 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { MoreHorizontal, Trash2, UserCheck, UserMinus, Users } from 'lucide-react';
-import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
-import { DataTable } from '../../components/ui/data-table';
+import { Badge } from '../../../../components/ui/badge';
+import { Button } from '../../../../components/ui/button';
+import { DataTable } from '../../../../components/ui/data-table';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '../../components/ui/dropdown-menu';
-import { ConfirmDialog } from '../../components/ui/confirm-dialog';
-import { ListEmptyState } from '../../components/ListEmptyState';
-import { TableSkeleton } from '../../components/TableSkeleton';
-import clusterService from '../../services/clusterService';
-import { parseApiError } from '../../utils/errorParser';
-import { auditColumns } from '../../components/auditColumns';
-import { useI18n } from '../../hooks/useI18n';
-import { ROLE_LABEL_KEYS, roleLabel } from '../../utils/roleLabels';
-import { SeatCell } from '../../components/clusterSeat/SeatCell';
-import { seatUserLabel, useSeatActions } from '../../components/clusterSeat/useSeatActions';
-import { cn } from '../../lib/utils';
-import type { ClusterUser } from '../../types';
+} from '../../../../components/ui/dropdown-menu';
+import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
+import { ListEmptyState } from '../../../../components/ListEmptyState';
+import { TableSkeleton } from '../../../../components/TableSkeleton';
+import clusterService from '../../../../services/clusterService';
+import { parseApiError } from '../../../../utils/errorParser';
+import { auditColumns } from '../../../../components/auditColumns';
+import { useI18n } from '../../../../hooks/useI18n';
+import { ROLE_LABEL_KEYS, roleLabel } from '../../../../utils/roleLabels';
+import { SeatCell } from '../../../../components/clusterSeat/SeatCell';
+import { seatUserLabel, useSeatActions } from '../../../../components/clusterSeat/useSeatActions';
+import { cn } from '../../../../lib/utils';
+import type { ClusterUser } from '../../../../types';
 import type { ColumnDef } from '@tanstack/react-table';
 
 const ROLES = ['admin', 'user'] as const;

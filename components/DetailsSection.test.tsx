@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { DetailsSection } from './DetailsSection';
-import type { ClusterFormData } from '../../clusterManagement/ClusterIdentityFields';
+import type { ClusterFormData } from '../../../shared/tenancy/clusterManagement/ClusterIdentityFields';
 
 // `max_license_bu` deliberately omitted — DetailsSection no longer renders it (Task 9); BU
 // quota moved to the "BU Quota Licenses" card. The field stays optional on ClusterFormData

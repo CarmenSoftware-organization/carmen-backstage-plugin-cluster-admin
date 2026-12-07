@@ -1,5 +1,5 @@
-import { InlineField } from '../../businessUnitEdit/InlineField';
-import type { ClusterFormData } from '../../clusterManagement/ClusterIdentityFields';
+import { InlineField } from '../../../shared/tenancy/businessUnitEdit/InlineField';
+import type { ClusterFormData } from '../../../shared/tenancy/clusterManagement/ClusterIdentityFields';
 import { useI18n } from '../../../hooks/useI18n';
 
 export interface DetailsSectionProps {

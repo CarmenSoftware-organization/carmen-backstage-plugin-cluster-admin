@@ -1,14 +1,14 @@
 import { ChevronRight, Copy, Mail, Phone } from 'lucide-react';
-import { BrandingImageUpload } from '../../../components/BrandingImageUpload';
-import { Card } from '../../../components/ui/card';
-import { Button } from '../../../components/ui/button';
-import { TabStrip } from '../../../components/TabStrip';
-import { InlineField, Group } from '../../businessUnitEdit/shared';
+import { BrandingImageUpload } from '../../../../../components/BrandingImageUpload';
+import { Card } from '../../../../../components/ui/card';
+import { Button } from '../../../../../components/ui/button';
+import { TabStrip } from '../../../../../components/TabStrip';
+import { InlineField, Group } from '../../../../../shared/tenancy/businessUnitEdit/shared';
 import { AddressBlock } from './AddressBlock';
 import type { ClusterBuTab, ClusterBuTabId } from './ClusterBuTabs';
-import type { BusinessUnitFormData } from '../../businessUnitEdit/types';
-import { BU_ALIAS_MAX } from '../../businessUnitEdit/types';
-import { useI18n } from '../../../hooks/useI18n';
+import type { BusinessUnitFormData } from '../../../../../shared/tenancy/businessUnitEdit/types';
+import { BU_ALIAS_MAX } from '../../../../../shared/tenancy/businessUnitEdit/types';
+import { useI18n } from '../../../../../hooks/useI18n';
 
 /** หนึ่งบรรทัดของรายการข้ามไป tab อื่น: ชื่อ tab + ค่าที่ตั้งไว้จริง */
 export interface TabSummary {

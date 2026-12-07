@@ -1,14 +1,14 @@
-import { Badge } from '../../../components/ui/badge';
-import { Button } from '../../../components/ui/button';
+import { Badge } from '../../../../../components/ui/badge';
+import { Button } from '../../../../../components/ui/button';
 import { RefreshCw } from 'lucide-react';
 import { CollapsibleGroupCard } from './CollapsibleGroupCard';
-import { AuditMeta } from '../../../components/AuditMeta';
-import { latestActor } from '../../../utils/audit';
-import { licenseStatus, activeLicense, statusMap } from '../../../utils/clusterLicense';
-import { isPerpetual, fmtDate } from '../../licenses/licenseDates';
-import { useI18n } from '../../../hooks/useI18n';
-import type { TKey } from '../../../i18n/types';
-import type { ClusterLicense, ClusterLicenseStatus } from '../../../types';
+import { AuditMeta } from '../../../../../components/AuditMeta';
+import { latestActor } from '../../../../../utils/audit';
+import { licenseStatus, activeLicense, statusMap } from '../../../../../utils/clusterLicense';
+import { isPerpetual, fmtDate } from '../../../../../shared/tenancy/licenses/licenseDates';
+import { useI18n } from '../../../../../hooks/useI18n';
+import type { TKey } from '../../../../../i18n/types';
+import type { ClusterLicense, ClusterLicenseStatus } from '../../../../../types';
 
 // Module-scope, so it cannot call t() — holds catalog KEYS only, resolved with t() at the
 // render site (same shape as roleLabels.ts's ROLE_LABEL_KEYS).

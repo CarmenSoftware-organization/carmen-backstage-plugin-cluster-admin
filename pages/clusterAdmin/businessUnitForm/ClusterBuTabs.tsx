@@ -1,4 +1,4 @@
-import type { TabStripItem } from '../../../components/TabStrip';
+import type { TabStripItem } from '../../../../../components/TabStrip';
 
 export type ClusterBuTabId = 'overview' | 'hotel' | 'company' | 'configuration' | 'licenses' | 'users';
 

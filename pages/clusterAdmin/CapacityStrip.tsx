@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, Users, type LucideIcon } from 'lucide-react';
-import { Card } from '../../components/ui/card';
-import { cn } from '../../lib/utils';
-import { AllocationTicks } from './AllocationTicks';
-import { GAUGE_TEXT } from '../clusterManagement/CapacityGauge';
-import { seatUtilization, type CapLevel } from '../../utils/capacity';
-import { isPerpetual } from '../../utils/clusterLicense';
-import { useI18n } from '../../hooks/useI18n';
+import { Card } from '../../../../components/ui/card';
+import { cn } from '../../../../lib/utils';
+import { AllocationTicks } from '../../../../shared/tenancy/clusterAdmin/AllocationTicks';
+import { GAUGE_TEXT } from '../../../../shared/tenancy/clusterManagement/CapacityGauge';
+import { seatUtilization, type CapLevel } from '../../../../utils/capacity';
+import { isPerpetual } from '../../../../utils/clusterLicense';
+import { useI18n } from '../../../../hooks/useI18n';
 
 /** Date-only (yyyy-mm-dd) — the repo's inline formatter (see the DateTime section of CLAUDE.md). */
 const fmtDate = (v: string): string => {
