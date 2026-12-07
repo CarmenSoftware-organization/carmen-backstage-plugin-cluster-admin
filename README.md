@@ -1,4 +1,4 @@
-# backstage-plugin-cluster-admin
+# carmen-backstage-plugin-cluster-admin
 
 Cluster Admin plugin for [Carmen Blue Backstage](https://github.com/CarmenSoftware-organization/carmen-backstage).
 
@@ -8,7 +8,7 @@ registers `plugin.ts` in `src/plugins/registry.ts`.
 ## Install in the host
 
 ```bash
-git submodule add https://github.com/CarmenSoftware-organization/backstage-plugin-cluster-admin.git src/plugins/clusterAdmin
+git submodule add https://github.com/CarmenSoftware-organization/carmen-backstage-plugin-cluster-admin.git src/plugins/clusterAdmin
 ```
 
 The mount path must be exactly `src/plugins/clusterAdmin`: the plugin imports core
