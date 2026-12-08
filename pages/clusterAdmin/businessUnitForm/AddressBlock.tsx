@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { Input } from '../../../../../components/ui/input';
-import { cn } from '../../../../../lib/utils';
+import { Input } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import type { BusinessUnitFormData } from '@carmen/backstage-plugin-sdk/tenancy';
 import { formatAddress } from './formatAddress';
-import type { BusinessUnitFormData } from '../../../../../shared/tenancy/businessUnitEdit/types';
-import { useI18n } from '../../../../../hooks/useI18n';
 
 interface AddressBlockProps {
   /** เลือกชุดฟิลด์: hotel_* หรือ company_* */

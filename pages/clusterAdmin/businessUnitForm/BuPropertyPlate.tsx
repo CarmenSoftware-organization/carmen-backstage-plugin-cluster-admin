@@ -1,10 +1,7 @@
-import { BackLink } from '../../../../../components/BackLink';
-import { Card } from '../../../../../components/ui/card';
-import { StatusToggle } from '../../../../../components/StatusToggle';
-import { HeroName } from '../../../../../shared/tenancy/businessUnitEdit/HeroName';
+import { BackLink, Card, StatusToggle } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { HeroName, type BusinessUnitFormData } from '@carmen/backstage-plugin-sdk/tenancy';
 import { SeatMeter } from './SeatMeter';
-import type { BusinessUnitFormData } from '../../../../../shared/tenancy/businessUnitEdit/types';
-import { useI18n } from '../../../../../hooks/useI18n';
 
 export interface BuPropertyPlateProps {
   formData: BusinessUnitFormData;

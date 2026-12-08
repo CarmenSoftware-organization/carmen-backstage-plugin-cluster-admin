@@ -1,6 +1,5 @@
-import { BrandingImageUpload } from '../../../components/BrandingImageUpload';
-import { BrandMark } from '../../../components/BrandMark';
-import { useI18n } from '../../../hooks/useI18n';
+import { BrandingImageUpload, BrandMark } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
 
 export interface BrandingSectionProps {
   logoUrl: string;

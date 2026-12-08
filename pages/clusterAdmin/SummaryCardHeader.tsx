@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { useI18n } from '../../../../hooks/useI18n';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
 
 export interface SummaryCardHeaderProps {
   title: string;

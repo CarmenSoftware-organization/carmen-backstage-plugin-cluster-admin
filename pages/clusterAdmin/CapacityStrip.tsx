@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, Users, type LucideIcon } from 'lucide-react';
-import { Card } from '../../../../components/ui/card';
-import { cn } from '../../../../lib/utils';
-import { AllocationTicks } from '../../../../shared/tenancy/clusterAdmin/AllocationTicks';
-import { GAUGE_TEXT } from '../../../../shared/tenancy/clusterManagement/CapacityGauge';
-import { seatUtilization, type CapLevel } from '../../../../utils/capacity';
-import { isPerpetual } from '../../../../utils/clusterLicense';
-import { useI18n } from '../../../../hooks/useI18n';
+import { Card } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  cn,
+  seatUtilization,
+  type CapLevel,
+  isPerpetual,
+} from '@carmen/backstage-plugin-sdk/utils';
+import { AllocationTicks, GAUGE_TEXT } from '@carmen/backstage-plugin-sdk/tenancy';
 
 /** Date-only (yyyy-mm-dd) — the repo's inline formatter (see the DateTime section of CLAUDE.md). */
 const fmtDate = (v: string): string => {

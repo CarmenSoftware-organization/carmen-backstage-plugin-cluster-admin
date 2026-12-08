@@ -1,10 +1,13 @@
-import { Card, CardHeader, CardContent } from '../../../../../components/ui/card';
-import { Badge } from '../../../../../components/ui/badge';
-import { sumActiveLicenses, licenseStatus, isExpiringSoon, isMigratedPlaceholder } from '../../../../../utils/buLicense';
-import { daysLeft, fmtCoverageRange } from '../../../../../shared/tenancy/licenses/licenseDates';
-import { useI18n } from '../../../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../../../context/ExpiryThresholdContext';
-import type { BusinessUnitLicense, BuLicenseStatus } from '../../../../../types';
+import { Card, CardHeader, CardContent, Badge } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useExpiryThresholds } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  sumActiveLicenses,
+  buLicenseStatus as licenseStatus,
+  isBuLicenseExpiringSoon as isExpiringSoon,
+  isMigratedPlaceholder,
+} from '@carmen/backstage-plugin-sdk/utils';
+import { daysLeft, fmtCoverageRange } from '@carmen/backstage-plugin-sdk/tenancy';
+import type { BusinessUnitLicense, BuLicenseStatus } from '@carmen/backstage-plugin-sdk/types';
 
 interface BuSeatLicensesCardProps {
   licenses: BusinessUnitLicense[];

@@ -2,28 +2,38 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Pencil, Save, X, Loader2 } from 'lucide-react';
-import ClusterAdminLayout from '../../../../components/ClusterAdminLayout';
+import {
+  ClusterAdminLayout,
+  PageHeader,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Skeleton,
+  DevDebugSheet,
+  useGlobalShortcuts,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useUnsavedChanges, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { clusterService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  cn,
+  validateField,
+  toSeatPool,
+  getErrorDetail,
+  parseApiError,
+  getDocVersion,
+  isVersionConflict,
+  notifyVersionConflict,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { ClusterFormData } from '@carmen/backstage-plugin-sdk/tenancy';
 import ClusterAccessLost from './ClusterAccessLost';
-import { PageHeader } from '../../../../components/PageHeader';
-import { Button } from '../../../../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../components/ui/card';
-import { Skeleton } from '../../../../components/ui/skeleton';
-import { DevDebugSheet } from '../../../../components/ui/dev-debug-sheet';
-import { cn } from '../../../../lib/utils';
-import clusterService from '../../../../services/clusterService';
 import { DetailsSection } from '../../components/DetailsSection';
 import { BrandingSection } from '../../components/BrandingSection';
 import { CapacityStrip } from './CapacityStrip';
 import { ClusterBusinessUnitsCard, type ClusterBusinessUnitSummary } from './ClusterBusinessUnitsCard';
 import { ClusterPeopleCard, type ClusterMemberSummary } from './ClusterPeopleCard';
-import type { ClusterFormData } from '../../../../shared/tenancy/clusterManagement/ClusterIdentityFields';
-import { validateField } from '../../../../utils/validation';
-import { toSeatPool } from '../../../../utils/seatPool';
-import { getErrorDetail, parseApiError } from '../../../../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../../utils/docVersion';
-import { useUnsavedChanges } from '../../../../hooks/useUnsavedChanges';
-import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
-import { useI18n } from '../../../../hooks/useI18n';
 
 /**
  * Turn a cluster-user row into the flat shape the People card renders.

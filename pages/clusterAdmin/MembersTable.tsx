@@ -1,28 +1,27 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { MoreHorizontal, Trash2, UserCheck, UserMinus, Users } from 'lucide-react';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import { DataTable } from '../../../../components/ui/data-table';
 import {
+  Badge,
+  Button,
+  DataTable,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '../../../../components/ui/dropdown-menu';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
-import { ListEmptyState } from '../../../../components/ListEmptyState';
-import { TableSkeleton } from '../../../../components/TableSkeleton';
-import clusterService from '../../../../services/clusterService';
-import { parseApiError } from '../../../../utils/errorParser';
-import { auditColumns } from '../../../../components/auditColumns';
-import { useI18n } from '../../../../hooks/useI18n';
-import { ROLE_LABEL_KEYS, roleLabel } from '../../../../utils/roleLabels';
-import { SeatCell } from '../../../../components/clusterSeat/SeatCell';
-import { seatUserLabel, useSeatActions } from '../../../../components/clusterSeat/useSeatActions';
-import { cn } from '../../../../lib/utils';
-import type { ClusterUser } from '../../../../types';
+  ConfirmDialog,
+  ListEmptyState,
+  TableSkeleton,
+  auditColumns,
+  SeatCell,
+  seatUserLabel,
+  useSeatActions,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { clusterService } from '@carmen/backstage-plugin-sdk/api';
+import { parseApiError, ROLE_LABEL_KEYS, roleLabel, cn } from '@carmen/backstage-plugin-sdk/utils';
+import type { ClusterUser } from '@carmen/backstage-plugin-sdk/types';
 import type { ColumnDef } from '@tanstack/react-table';
 
 const ROLES = ['admin', 'user'] as const;

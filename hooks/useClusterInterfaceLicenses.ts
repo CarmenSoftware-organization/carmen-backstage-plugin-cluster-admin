@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import businessUnitInterfaceLicenseService from '../../../services/businessUnitInterfaceLicenseService';
-import type { BusinessUnit, InterfaceLicense } from '../../../types';
+import { businessUnitInterfaceLicenseService } from '@carmen/backstage-plugin-sdk/api';
+import type { BusinessUnit, InterfaceLicense } from '@carmen/backstage-plugin-sdk/types';
 
 export interface InterfaceRow {
   bu: BusinessUnit;

@@ -1,6 +1,5 @@
-import { InlineField } from '../../../shared/tenancy/businessUnitEdit/InlineField';
-import type { ClusterFormData } from '../../../shared/tenancy/clusterManagement/ClusterIdentityFields';
-import { useI18n } from '../../../hooks/useI18n';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { InlineField, type ClusterFormData } from '@carmen/backstage-plugin-sdk/tenancy';
 
 export interface DetailsSectionProps {
   formData: ClusterFormData;

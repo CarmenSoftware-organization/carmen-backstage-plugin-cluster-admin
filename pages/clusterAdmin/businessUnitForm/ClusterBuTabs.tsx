@@ -1,4 +1,4 @@
-import type { TabStripItem } from '../../../../../components/TabStrip';
+import type { TabStripItem } from '@carmen/backstage-plugin-sdk/ui';
 
 export type ClusterBuTabId = 'overview' | 'hotel' | 'company' | 'configuration' | 'licenses' | 'users';
 

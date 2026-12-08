@@ -1,11 +1,14 @@
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Network } from 'lucide-react';
-import { useAuth } from '../../../../context/AuthContext';
-import Layout from '../../../../components/Layout';
-import { EmptyState } from '../../../../components/EmptyState';
-import { PageHeader } from '../../../../components/PageHeader';
-import { Card, CardHeader, CardTitle } from '../../../../components/ui/card';
-import { useI18n } from '../../../../hooks/useI18n';
+import {
+  Layout,
+  EmptyState,
+  PageHeader,
+  Card,
+  CardHeader,
+  CardTitle,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useAuth, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
 
 /**
  * Entry point for the cluster-administration space. One administered cluster goes straight in;

@@ -1,8 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { ShieldAlert } from 'lucide-react';
-import { EmptyState } from '../../../../components/EmptyState';
-import { Button } from '../../../../components/ui/button';
-import { useI18n } from '../../../../hooks/useI18n';
+import { EmptyState, Button } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
 
 /**
  * Shown when a request under /cluster-admin returns 403 after the guard already let the page
