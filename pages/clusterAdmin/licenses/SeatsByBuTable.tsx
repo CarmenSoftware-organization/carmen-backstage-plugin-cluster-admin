@@ -1,14 +1,13 @@
 import { Link } from 'react-router-dom';
 import { RefreshCw, Users } from 'lucide-react';
-import { Badge } from '../../../../../components/ui/badge';
-import { Button } from '../../../../../components/ui/button';
-import { Card } from '../../../../../components/ui/card';
-import { Skeleton } from '../../../../../components/ui/skeleton';
-import { sumActiveLicenses, licenseStatus, isExpiringSoon } from '../../../../../utils/buLicense';
-import { isPerpetual, fmtDate, daysLeft } from '../../../../../shared/tenancy/licenses/licenseDates';
-import { useI18n } from '../../../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../../../context/ExpiryThresholdContext';
-import type { SeatRow } from '../../../../../shared/tenancy/licenses/useClusterSeatLicenses';
+import { Badge, Button, Card, Skeleton } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useExpiryThresholds } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  sumActiveLicenses,
+  buLicenseStatus as licenseStatus,
+  isBuLicenseExpiringSoon as isExpiringSoon,
+} from '@carmen/backstage-plugin-sdk/utils';
+import { isPerpetual, fmtDate, daysLeft, type SeatRow } from '@carmen/backstage-plugin-sdk/tenancy';
 
 export interface SeatsByBuTableProps {
   rows: SeatRow[];

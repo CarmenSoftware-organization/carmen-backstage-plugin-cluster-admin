@@ -1,9 +1,7 @@
 import { Users } from 'lucide-react';
-import { Card } from '../../../../components/ui/card';
-import { EmptyState } from '../../../../components/EmptyState';
-import { BrandMark } from '../../../../components/BrandMark';
+import { Card, EmptyState, BrandMark } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
 import { SummaryCardHeader } from './SummaryCardHeader';
-import { useI18n } from '../../../../hooks/useI18n';
 
 export interface ClusterMemberSummary {
   /** `tb_cluster_user.id` — the membership row, not the user. */

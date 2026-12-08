@@ -1,10 +1,9 @@
 import { FileText } from 'lucide-react';
-import { Badge } from '../../../../../components/ui/badge';
+import { Badge } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useExpiryThresholds } from '@carmen/backstage-plugin-sdk/hooks';
+import { fmtCoverageRange } from '@carmen/backstage-plugin-sdk/tenancy';
+import type { BusinessUnit, Subscription } from '@carmen/backstage-plugin-sdk/types';
 import { CoverageCard, type CoverageRowItem } from './CoverageCard';
-import { fmtCoverageRange } from '../../../../../shared/tenancy/licenses/licenseDates';
-import { useI18n } from '../../../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../../../context/ExpiryThresholdContext';
-import type { BusinessUnit, Subscription } from '../../../../../types';
 
 export interface SubscriptionsCardProps {
   items: Subscription[];

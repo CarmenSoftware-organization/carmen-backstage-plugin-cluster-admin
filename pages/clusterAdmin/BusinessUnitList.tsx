@@ -2,35 +2,50 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Filter, X, Building2, Download } from 'lucide-react';
-import ClusterAdminLayout from '../../../../components/ClusterAdminLayout';
+import {
+  ClusterAdminLayout,
+  PageHeader,
+  BrandMark,
+  Button,
+  Badge,
+  Card,
+  CardContent,
+  CardHeader,
+  DataTable,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetTrigger,
+  SearchInput,
+  ListEmptyState,
+  TableSkeleton,
+  DevDebugSheet,
+  useGlobalShortcuts,
+  auditColumns,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { businessUnitService, clusterService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  fetchAllBusinessUnits,
+  generateCSV,
+  downloadCSV,
+  parseApiError,
+  rankBusinessUnits,
+  countOverLimit,
+  normalizeAudit,
+  auditCsvFields,
+  readStoredPerpage,
+} from '@carmen/backstage-plugin-sdk/utils';
+import {
+  AliasConflictBanner,
+  useAliasConflicts,
+  aliasConflictColumns,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { BusinessUnit, PaginateParams } from '@carmen/backstage-plugin-sdk/types';
 import ClusterAccessLost from './ClusterAccessLost';
-import { PageHeader } from '../../../../components/PageHeader';
-import { BrandMark } from '../../../../components/BrandMark';
-import { Button } from '../../../../components/ui/button';
-import { Badge } from '../../../../components/ui/badge';
-import { Card, CardContent, CardHeader } from '../../../../components/ui/card';
-import { DataTable } from '../../../../components/ui/data-table';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '../../../../components/ui/sheet';
-import { SearchInput } from '../../../../components/SearchInput';
-import { ListEmptyState } from '../../../../components/ListEmptyState';
-import { TableSkeleton } from '../../../../components/TableSkeleton';
-import { DevDebugSheet } from '../../../../components/ui/dev-debug-sheet';
-import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
-import businessUnitService from '../../../../services/businessUnitService';
-import { fetchAllBusinessUnits } from '../../../../utils/fetchAllBusinessUnits';
-import clusterService from '../../../../services/clusterService';
-import { generateCSV, downloadCSV } from '../../../../utils/csvExport';
-import { parseApiError } from '../../../../utils/errorParser';
-import { rankBusinessUnits, countOverLimit } from '../../../../utils/businessUnitRank';
-import { auditColumns } from '../../../../components/auditColumns';
-import { normalizeAudit, auditCsvFields } from '../../../../utils/audit';
-import { useI18n } from '../../../../hooks/useI18n';
-import type { BusinessUnit, PaginateParams } from '../../../../types';
 import type { ColumnDef } from '@tanstack/react-table';
-import { AliasConflictBanner } from '../../../../shared/tenancy/businessUnitManagement/AliasConflictBanner';
-import { useAliasConflicts } from '../../../../shared/tenancy/businessUnitManagement/aliasConflicts';
-import { aliasConflictColumns } from '../../../../shared/tenancy/businessUnitManagement/aliasConflictColumns';
-import { readStoredPerpage } from '../../../../utils/pageRange';
 
 const getStoredJSON = <T,>(key: string, fallback: T): T => {
   try {

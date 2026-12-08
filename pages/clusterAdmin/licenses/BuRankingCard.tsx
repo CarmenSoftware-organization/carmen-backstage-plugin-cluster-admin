@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Badge } from '../../../../../components/ui/badge';
+import { Badge } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { rankBusinessUnits, countOverLimit } from '@carmen/backstage-plugin-sdk/utils';
+import type { BusinessUnit } from '@carmen/backstage-plugin-sdk/types';
 import { CollapsibleGroupCard } from './CollapsibleGroupCard';
-import { rankBusinessUnits, countOverLimit } from '../../../../../utils/businessUnitRank';
-import { useI18n } from '../../../../../hooks/useI18n';
-import type { BusinessUnit } from '../../../../../types';
 
 export interface BuRankingCardProps {
   businessUnits: BusinessUnit[];

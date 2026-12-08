@@ -2,26 +2,27 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { UserPlus } from 'lucide-react';
-import ClusterAdminLayout from '../../../../components/ClusterAdminLayout';
+import {
+  ClusterAdminLayout,
+  PageHeader,
+  Button,
+  Card,
+  CardContent,
+  TabStrip,
+  type TabStripItem,
+  SearchInput,
+  DevDebugSheet,
+  SeatOverQuotaBanner,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useAuth, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { clusterService, clusterAdminService } from '@carmen/backstage-plugin-sdk/api';
+import { toSeatPool, devLog, parseApiError } from '@carmen/backstage-plugin-sdk/utils';
+import type { Cluster, ClusterInvitation, ClusterUser } from '@carmen/backstage-plugin-sdk/types';
 import ClusterAccessLost from './ClusterAccessLost';
 import MembersTable from './MembersTable';
 import InvitationsTable from './InvitationsTable';
 import InviteUserDialog from './InviteUserDialog';
-import { PageHeader } from '../../../../components/PageHeader';
-import { Button } from '../../../../components/ui/button';
-import { Card, CardContent } from '../../../../components/ui/card';
-import { TabStrip, type TabStripItem } from '../../../../components/TabStrip';
-import { SearchInput } from '../../../../components/SearchInput';
-import { DevDebugSheet } from '../../../../components/ui/dev-debug-sheet';
-import { SeatOverQuotaBanner } from '../../../../components/clusterSeat/SeatOverQuotaBanner';
 import { SeatMeter } from './businessUnitForm/SeatMeter';
-import { useAuth } from '../../../../context/AuthContext';
-import { toSeatPool } from '../../../../utils/seatPool';
-import clusterService from '../../../../services/clusterService';
-import clusterAdminService from '../../../../services/clusterAdminService';
-import { devLog, parseApiError } from '../../../../utils/errorParser';
-import { useI18n } from '../../../../hooks/useI18n';
-import type { Cluster, ClusterInvitation, ClusterUser } from '../../../../types';
 
 /**
  * Cluster membership + invitations, scoped to a single administered cluster (the URL's

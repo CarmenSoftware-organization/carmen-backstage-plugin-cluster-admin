@@ -1,14 +1,16 @@
-import { Badge } from '../../../../../components/ui/badge';
-import { Button } from '../../../../../components/ui/button';
+import { Badge, Button, AuditMeta } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  latestActor,
+  clusterLicenseStatus as licenseStatus,
+  activeLicense,
+  statusMap,
+} from '@carmen/backstage-plugin-sdk/utils';
+import { isPerpetual, fmtDate } from '@carmen/backstage-plugin-sdk/tenancy';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type { ClusterLicense, ClusterLicenseStatus } from '@carmen/backstage-plugin-sdk/types';
 import { RefreshCw } from 'lucide-react';
 import { CollapsibleGroupCard } from './CollapsibleGroupCard';
-import { AuditMeta } from '../../../../../components/AuditMeta';
-import { latestActor } from '../../../../../utils/audit';
-import { licenseStatus, activeLicense, statusMap } from '../../../../../utils/clusterLicense';
-import { isPerpetual, fmtDate } from '../../../../../shared/tenancy/licenses/licenseDates';
-import { useI18n } from '../../../../../hooks/useI18n';
-import type { TKey } from '../../../../../i18n/types';
-import type { ClusterLicense, ClusterLicenseStatus } from '../../../../../types';
 
 // Module-scope, so it cannot call t() — holds catalog KEYS only, resolved with t() at the
 // render site (same shape as roleLabels.ts's ROLE_LABEL_KEYS).

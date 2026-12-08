@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Building2, ChevronRight } from 'lucide-react';
-import { Card } from '../../../../components/ui/card';
-import { EmptyState } from '../../../../components/EmptyState';
+import { Card, EmptyState } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
 import { SummaryCardHeader } from './SummaryCardHeader';
-import { useI18n } from '../../../../hooks/useI18n';
 
 export interface ClusterBusinessUnitSummary {
   id: string;

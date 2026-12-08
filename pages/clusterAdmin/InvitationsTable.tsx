@@ -1,26 +1,24 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { Mail, MoreHorizontal, RotateCw, Trash2 } from 'lucide-react';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import { DataTable } from '../../../../components/ui/data-table';
 import {
+  Badge,
+  Button,
+  DataTable,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '../../../../components/ui/dropdown-menu';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
-import { ListEmptyState } from '../../../../components/ListEmptyState';
-import { TableSkeleton } from '../../../../components/TableSkeleton';
-import clusterAdminService from '../../../../services/clusterAdminService';
-import { parseApiError } from '../../../../utils/errorParser';
-import { AuditMeta } from '../../../../components/AuditMeta';
-import { normalizeAudit } from '../../../../utils/audit';
-import { useI18n } from '../../../../hooks/useI18n';
-import { roleLabel } from '../../../../utils/roleLabels';
-import type { ClusterInvitation } from '../../../../types';
-import type { TKey } from '../../../../i18n/types';
+  ConfirmDialog,
+  ListEmptyState,
+  TableSkeleton,
+  AuditMeta,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { clusterAdminService } from '@carmen/backstage-plugin-sdk/api';
+import { parseApiError, normalizeAudit, roleLabel } from '@carmen/backstage-plugin-sdk/utils';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type { ClusterInvitation } from '@carmen/backstage-plugin-sdk/types';
 import type { ColumnDef } from '@tanstack/react-table';
 
 // Fallback only — applied to a status value this table cannot map to a known label (see

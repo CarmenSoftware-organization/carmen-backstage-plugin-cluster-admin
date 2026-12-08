@@ -1,5 +1,6 @@
 import { lazy } from 'react';
-import type { BackstagePlugin } from '../types';
+import type { BackstagePlugin } from '@carmen/backstage-plugin-sdk';
+import { loadProfilePage } from '@carmen/backstage-plugin-sdk/pages';
 
 /**
  * Cluster Admin plugin — ถอดออกได้โดยลบบรรทัดใน `src/plugins/registry.ts` · ปิดชั่วคราวได้ที่ /backstage/features
@@ -12,12 +13,12 @@ const BusinessUnitList = lazy(() => import('./pages/clusterAdmin/BusinessUnitLis
 const BusinessUnitForm = lazy(() => import('./pages/clusterAdmin/BusinessUnitForm'));
 const ClusterUsers = lazy(() => import('./pages/clusterAdmin/ClusterUsers'));
 const ClusterAdminLicenses = lazy(() => import('./pages/clusterAdmin/ClusterAdminLicenses'));
-const Profile = lazy(() => import('../../pages/Profile'));
+const Profile = lazy(loadProfilePage);
 
 const plugin: BackstagePlugin = {
   id: 'cluster_admin',
   name: 'Cluster Admin',
-  version: '1.0.0',
+  version: '1.0.1',
   routes: [
     {
       path: '/cluster-admin',

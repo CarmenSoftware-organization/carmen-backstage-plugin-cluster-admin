@@ -1,14 +1,14 @@
 import { ChevronRight, Copy, Mail, Phone } from 'lucide-react';
-import { BrandingImageUpload } from '../../../../../components/BrandingImageUpload';
-import { Card } from '../../../../../components/ui/card';
-import { Button } from '../../../../../components/ui/button';
-import { TabStrip } from '../../../../../components/TabStrip';
-import { InlineField, Group } from '../../../../../shared/tenancy/businessUnitEdit/shared';
+import { BrandingImageUpload, Card, Button, TabStrip } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  InlineField,
+  Group,
+  type BusinessUnitFormData,
+  BU_ALIAS_MAX,
+} from '@carmen/backstage-plugin-sdk/tenancy';
 import { AddressBlock } from './AddressBlock';
 import type { ClusterBuTab, ClusterBuTabId } from './ClusterBuTabs';
-import type { BusinessUnitFormData } from '../../../../../shared/tenancy/businessUnitEdit/types';
-import { BU_ALIAS_MAX } from '../../../../../shared/tenancy/businessUnitEdit/types';
-import { useI18n } from '../../../../../hooks/useI18n';
 
 /** หนึ่งบรรทัดของรายการข้ามไป tab อื่น: ชื่อ tab + ค่าที่ตั้งไว้จริง */
 export interface TabSummary {

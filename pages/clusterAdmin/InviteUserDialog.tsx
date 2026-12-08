@@ -8,18 +8,20 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '../../../../components/ui/dialog';
-import { Button } from '../../../../components/ui/button';
-import { Input } from '../../../../components/ui/input';
-import { Label } from '../../../../components/ui/label';
-import { fetchAllBusinessUnits } from '../../../../utils/fetchAllBusinessUnits';
-import clusterAdminService from '../../../../services/clusterAdminService';
-import { parseApiError } from '../../../../utils/errorParser';
-import { isValidEmail } from '../../../../utils/validation';
-import { cn } from '../../../../lib/utils';
-import { useI18n } from '../../../../hooks/useI18n';
-import { ROLE_LABEL_KEYS } from '../../../../utils/roleLabels';
-import type { BusinessUnit } from '../../../../types';
+  Button,
+  Input,
+  Label,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { clusterAdminService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  fetchAllBusinessUnits,
+  parseApiError,
+  isValidEmail,
+  cn,
+  ROLE_LABEL_KEYS,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { BusinessUnit } from '@carmen/backstage-plugin-sdk/types';
 
 const CLUSTER_ROLES = ['admin', 'user'] as const;
 const BU_ROLES = ['admin', 'user'] as const;

@@ -1,12 +1,15 @@
-import { Card, CardHeader, CardContent } from '../../../../../components/ui/card';
-import { Badge } from '../../../../../components/ui/badge';
-import { useI18n } from '../../../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../../../context/ExpiryThresholdContext';
-import { daysLeft, fmtDate, isPerpetual } from '../../../../../shared/tenancy/licenses/licenseDates';
-import type { Subscription } from '../../../../../types';
-import type { BusinessUnitSubscriptions } from '../../../../../shared/tenancy/businessUnitEdit/useBusinessUnitSubscriptions';
-import { LicenseTimeline, useCoverageWindow } from '../../../../../shared/tenancy/businessUnitEdit/LicenseTimeline';
-import { SubscriptionRows } from '../../../../../shared/tenancy/businessUnitEdit/SubscriptionRows';
+import { Card, CardHeader, CardContent, Badge } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useExpiryThresholds } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  daysLeft,
+  fmtDate,
+  isPerpetual,
+  type BusinessUnitSubscriptions,
+  LicenseTimeline,
+  useCoverageWindow,
+  SubscriptionRows,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { Subscription } from '@carmen/backstage-plugin-sdk/types';
 import { LicenseTile, LicenseTileGrid } from './LicenseTile';
 
 interface BuSubscriptionsCardProps {

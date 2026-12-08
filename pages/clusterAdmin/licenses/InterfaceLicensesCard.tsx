@@ -1,8 +1,7 @@
 import { Plug } from 'lucide-react';
 import { CoverageCard, type CoverageRowItem } from './CoverageCard';
-import { fmtCoverageRange } from '../../../../../shared/tenancy/licenses/licenseDates';
-import { useI18n } from '../../../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../../../context/ExpiryThresholdContext';
+import { useI18n, useExpiryThresholds } from '@carmen/backstage-plugin-sdk/hooks';
+import { fmtCoverageRange } from '@carmen/backstage-plugin-sdk/tenancy';
 import type { InterfaceRow } from '../../../hooks/useClusterInterfaceLicenses';
 
 export interface InterfaceLicensesCardProps {

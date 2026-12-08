@@ -1,9 +1,12 @@
-import { Card } from '../../../../../components/ui/card';
-import { Group } from '../../../../../shared/tenancy/businessUnitEdit/shared';
-import { previewNumberFormat } from '../../../../../shared/tenancy/businessUnitEdit/sections/numberFormatPreview';
-import type { BusinessUnitFormData, DefaultCurrency } from '../../../../../shared/tenancy/businessUnitEdit/types';
-import { cn } from '../../../../../lib/utils';
-import { useI18n } from '../../../../../hooks/useI18n';
+import { Card } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import {
+  Group,
+  previewNumberFormat,
+  type BusinessUnitFormData,
+  type DefaultCurrency,
+} from '@carmen/backstage-plugin-sdk/tenancy';
 
 interface ConfigurationReadoutProps {
   formData: BusinessUnitFormData;
